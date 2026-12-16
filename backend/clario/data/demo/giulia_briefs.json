@@ -1,0 +1,215 @@
+{
+ "about": "Precomputed brief drafts for the demo persona, see LABELS.md",
+ "drafts": [
+  {
+   "fingerprint": "b35acb1819291534afd8554c37cb1965b24fbfbd5793affb413daf2088fe4b19",
+   "lang": "en",
+   "persona": "giulia",
+   "model": "Gemma-4-31B-IT",
+   "backend": "amd-token-factory",
+   "generated": "2026-10-17",
+   "pseudonymized": true,
+   "model_remote": true,
+   "stats": {
+    "latency_ms": 63254.2,
+    "tokens": 672,
+    "tokens_per_s": 10.6
+   },
+   "output": {
+    "items": [
+     {
+      "section": "summary",
+      "text": "Patient reports a multi-systemic onset of fatigue, joint pain, and photosensitive skin rashes.",
+      "cites": [
+       "E1",
+       "E2",
+       "E3"
+      ]
+     },
+     {
+      "section": "summary",
+      "text": "Family history is positive for lupus (mother).",
+      "cites": [
+       "E8"
+      ]
+     },
+     {
+      "section": "timeline",
+      "text": "day 15-19: Onset of severe fatigue and morning stiffness in knees and finger joints.",
+      "cites": [
+       "E1",
+       "E2"
+      ]
+     },
+     {
+      "section": "timeline",
+      "text": "day 22-30: Appearance of butterfly-shaped facial rash after sun exposure, recurrent oral ulcers, and Raynaud phenomenon in cold.",
+      "cites": [
+       "E3",
+       "E4",
+       "E5"
+      ]
+     },
+     {
+      "section": "timeline",
+      "text": "day 37-48: Reports of hair loss in clumps and an episode of sharp pleuritic chest pain.",
+      "cites": [
+       "E7",
+       "E10"
+      ]
+     },
+     {
+      "section": "timeline",
+      "text": "day 51-55: Low-grade fever, swollen wrists, and lab findings of proteinuria and leukopenia.",
+      "cites": [
+       "E11",
+       "E12"
+      ]
+     },
+     {
+      "section": "timeline",
+      "text": "day 59-85: Recurrence of oral ulcers, ankle edema, photosensitive rash, and persistent fatigue/alopecia.",
+      "cites": [
+       "E13",
+       "E16",
+       "E17",
+       "E18"
+      ]
+     },
+     {
+      "section": "patterns",
+      "text": "Clinical presentation resembles Systemic lupus erythematosus.",
+      "cites": [
+       "E3",
+       "E7",
+       "E11",
+       "E12"
+      ]
+     },
+     {
+      "section": "questions",
+      "text": "Could you describe the frequency and triggers of the facial rash?",
+      "cites": [
+       "E3",
+       "E9",
+       "E16"
+      ]
+     },
+     {
+      "section": "questions",
+      "text": "Are you experiencing any other symptoms when the chest pain occurs, such as shortness of breath?",
+      "cites": [
+       "E10"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "fingerprint": "bb90cae6dda9fbdfd1ca3034021c8aef0a5ab91baf15c7238ed02e236ab992af",
+   "lang": "it",
+   "persona": "giulia_it",
+   "model": "Gemma-4-31B-IT",
+   "backend": "amd-token-factory",
+   "generated": "2026-10-17",
+   "pseudonymized": true,
+   "model_remote": true,
+   "stats": {
+    "latency_ms": 29365.7,
+    "tokens": 552,
+    "tokens_per_s": 18.8
+   },
+   "output": {
+    "items": [
+     {
+      "section": "summary",
+      "text": "Paziente riferisce astenia, dolori articolari migranti, eruzioni cutanee fotosensibili e fenomeni vascolari periferici.",
+      "cites": [
+       "E1",
+       "E2",
+       "E3",
+       "E5"
+      ]
+     },
+     {
+      "section": "summary",
+      "text": "Riferita familiarità per lupus (madre).",
+      "cites": [
+       "E8"
+      ]
+     },
+     {
+      "section": "timeline",
+      "text": "day 15-19: Insorgenza di Fatigue e Joint stiffness mattutina a ginocchia e dita.",
+      "cites": [
+       "E1",
+       "E2"
+      ]
+     },
+     {
+      "section": "timeline",
+      "text": "day 22-30: Comparsa di Malar rash dopo esposizione solare, Oral ulcer ricorrenti e Raynaud phenomenon da freddo.",
+      "cites": [
+       "E3",
+       "E4",
+       "E5"
+      ]
+     },
+     {
+      "section": "timeline",
+      "text": "day 37-51: Riferita Alopecia, Pleuritic chest pain, febbre (37,9) e Joint swelling ai polsi.",
+      "cites": [
+       "E7",
+       "E10",
+       "E11"
+      ]
+     },
+     {
+      "section": "timeline",
+      "text": "day 55: Esami ematici evidenziano Proteinuria e Leukopenia.",
+      "cites": [
+       "E12"
+      ]
+     },
+     {
+      "section": "timeline",
+      "text": "day 59-85: Persistenza di Oral ulcer, Joint swelling (caviglie, polsi) e recidive di Malar rash e Raynaud phenomenon.",
+      "cites": [
+       "E13",
+       "E14",
+       "E16",
+       "E17",
+       "E18"
+      ]
+     },
+     {
+      "section": "patterns",
+      "text": "Il quadro clinico e laboratoristico (Malar rash, Proteinuria, Leukopenia, Arthralgia) potrebbe essere compatibile con Systemic lupus erythematosus.",
+      "cites": [
+       "E3",
+       "E12",
+       "E14"
+      ]
+     },
+     {
+      "section": "questions",
+      "text": "Può descrivere meglio la durata e la distribuzione del rossore sul viso dopo l'esposizione al sole?",
+      "cites": [
+       "E3",
+       "E9",
+       "E16"
+      ]
+     },
+     {
+      "section": "questions",
+      "text": "Ha notato altri sintomi come secchezza oculare, orale o ulcere genitali?",
+      "cites": [
+       "E4",
+       "E13"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
