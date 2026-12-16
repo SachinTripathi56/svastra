@@ -183,21 +183,83 @@ Other reported measurements
 - Brief reading-time proxy: for one synthetic demo patient, the shared record contained 939 words and the generated summary/timeline/questions contained 128 words. This is a text-volume proxy, not a measured clinical time saving.
 - Pattern engine: a CPU-only simulation of 1,200 synthetic patients measured ranking behaviour against the shipped annotation knowledge base. It is not clinical validation.
 For full methodology, caveats, and source files, see eval/RESULTS.md and docs/BENCHMARK_4B.md.
-Evaluation and proof (local model benchmark, December 2026)
-Full methodology, all tables, figures and problems found: docs/EVALUATION_REPORT.md. Raw results and scripts: evaluation/.
+## Evaluation and proof (local model benchmark, December 2026)
 
-Three local models (Q4_K_M, llama.cpp CUDA, RTX 3070 8 GB) were scored with the app's own prompt and scorer on 300 real patient-written sentences (PsyTAR, 491 marked symptoms):
+Full methodology, analysis and problems found: [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md). Raw results and scripts: [evaluation/](evaluation/).
 
-Model	F1 after HPO check	Valid JSON	Median latency
-Clario fine-tuned E4B	0.367	99.7%	1.6 s
-Base Gemma 4 E4B	0.469	94.3%	1.5 s
-Base Gemma 4 E2B	0.616	90.7%	4.4 s
+Three local models (Q4_K_M, llama.cpp CUDA 12.4, RTX 3070 8 GB, one request at a time) were scored with the app's own prompt and scorer on **300 real patient-written sentences** (PsyTAR, 491 marked symptoms). PsyTAR labels only some symptoms, so precision is a lower bound.
 
-- The documented 0.365 and 0.463 reproduce (0.367 and 0.469).
-- The fine-tune does not win on real text; the synthetic-data advantage documented above was not re-run (the synthetic test split is not shipped).
-- Live app: 8 of 8 diary entries completed; emergency and advice notices work; 15 to 34 s per entry end to end.
-- De-identification miss rate 5.8% (held out); backend tests 741 pass with tzdata and PYTHONUTF8=1 (17 fail on stock Windows).
-- Base E2B is the most accurate here but has the weakest output format; thinking was left on for base models. Treat results as a single 300-row run on incomplete labels.
+### F1 and accuracy scores (PsyTAR-300)
+
+| Metric | Clario fine-tuned E4B | Base Gemma 4 E4B | Base Gemma 4 E2B |
+|---|---:|---:|---:|
+| Precision, after HPO check | 0.294 | 0.413 | **0.517** |
+| Recall, after HPO check | 0.489 | 0.542 | **0.762** |
+| **F1, after HPO check** | 0.367 | 0.469 | **0.616** |
+| HPO-id accuracy, after check | 0.452 | 0.473 | **0.695** |
+| Raw F1 (model's own HPO code) | **0.156** | 0.000 | 0.000 |
+| Fuzzy F1 (wording overlap) | 0.340 | 0.352 | **0.488** |
+| Correct / extra / missed (gold = 491) | 240 / 576 / 251 | 266 / 378 / 225 | 374 / 349 / 117 |
+| Valid JSON | **99.7 %** | 94.3 % | 90.7 % |
+| Strict schema valid | 89.0 % | **93.7 %** | 73.7 % |
+| Quote found in patient text | 99.8 % | 99.1 % | 99.6 % |
+
+<p align="center"><img src="evaluation/results/figures/accuracy.png" width="70%"></p>
+<p align="center">
+  <img src="evaluation/results/figures/f1_by_scoring.png" width="48%">
+  <img src="evaluation/results/figures/tp_fp_fn.png" width="48%">
+</p>
+<p align="center"><img src="evaluation/results/figures/contract.png" width="60%"></p>
+
+### Speed and memory
+
+| | Fine-tuned E4B | Base E4B | Base E2B |
+|---|---:|---:|---:|
+| Latency p50 / p95 | 1.6 / 5.1 s | 1.5 / 11.9 s | 4.4 / 7.5 s |
+| Output tokens per diary | 165 | 235 | 648 |
+| Wall time, 300 diaries | 10.2 min | 14.2 min | 23.2 min |
+| GPU memory in use (whole card) | 4.6 GB | 4.6 GB | 2.9 GB |
+
+<p align="center"><img src="evaluation/results/figures/speed.png" width="95%"></p>
+<p align="center"><img src="evaluation/results/figures/accuracy_vs_speed.png" width="48%"></p>
+
+### Reproduction of the documented scores
+
+| F1 after HPO check | Documented | This run |
+|---|---:|---:|
+| Fine-tuned E4B | 0.365 | 0.367 |
+| Base E4B | 0.463 | 0.469 |
+
+<p align="center"><img src="evaluation/results/figures/reproduction.png" width="45%"></p>
+
+### Documented synthetic-data F1 (100 test diaries; not re-run, the split is not shipped)
+
+| Model | F1 |
+|---|---:|
+| Fine-tuned E4B, vLLM | 0.693 |
+| Fine-tuned E4B, GGUF Q4_K_M (CPU) | 0.644 |
+| DeepSeek-V4-Flash | 0.495 |
+| Gemma 4 31B | 0.471 |
+| Base Gemma 4 E4B | 0.356 |
+| Jev retrieve-then-decide | 0.324 |
+
+<p align="center"><img src="evaluation/results/figures/documented_synthetic.png" width="65%"></p>
+
+### Live app, de-identification and tests
+
+| Check | Result |
+|---|---|
+| Live app, 8 diary entries | 8 of 8 completed; 15 to 34 s each; emergency and advice notices raised |
+| De-identification miss rate (held-out) | **5.8 %** overall; first names 34.7 %, full names 17.3 %, addresses 2.7 %, all others 0 % |
+| Backend tests | 724 / 741 pass on stock Windows; **741 / 741** with tzdata and `PYTHONUTF8=1` |
+
+<p align="center">
+  <img src="evaluation/results/figures/app_entry_time.png" width="48%">
+  <img src="evaluation/results/figures/pii_leak.png" width="48%">
+</p>
+<p align="center"><img src="evaluation/results/figures/tests.png" width="40%"></p>
+
+**Reading this:** the fine-tune has the most reliable output format and the only working raw HPO codes, but on real text the base E2B (F1 0.616) and base E4B (0.469) score higher after the app's ontology check. Base models ran with thinking on; one 300-row run, incomplete labels, no clinical validation.
 
 Requirements
 The documented Windows local setup expects:
