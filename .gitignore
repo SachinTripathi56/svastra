@@ -1,0 +1,24 @@
+node_modules/
+.venv/
+__pycache__/
+.DS_Store
+train/data/
+.claude/worktrees/
+train/out/
+.env
+deploy/amd/logs/
+models/
+eval/.cache/
+
+# Impeccable working files (comps, review captures, build state)
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/build/
+.impeccable/decision-payload.json
+.impeccable/questions/
+docs/media/cover/hf/renders/
+docs/media/cover/hf/.hyperframes/
+
+# Local model runtime and weights (scripts/setup-local-model.ps1)
+tools/
+*.tsbuildinfo
