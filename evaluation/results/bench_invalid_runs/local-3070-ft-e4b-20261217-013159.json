@@ -1,0 +1,50 @@
+{
+  "label": "local-3070-ft-e4b",
+  "base_url": "http://127.0.0.1:8094/v1",
+  "model": "clario-e4b",
+  "timestamp": "20261217-013159",
+  "n_per_level": 30,
+  "stream": false,
+  "mode": "json_object",
+  "results": [
+    {
+      "gpu_samples": 0,
+      "gpu_util_mean_pct": null,
+      "gpu_util_max_pct": null,
+      "gpu_vram_peak_gb": null,
+      "workload": "extract",
+      "concurrency": 1,
+      "n": 30,
+      "wall_s": 142.9,
+      "ok": 1,
+      "errors": 29,
+      "error_samples": [
+        "invalid_json"
+      ],
+      "req_per_s": 0.007,
+      "out_tok_per_s": 2.3,
+      "p50_s": 4.01,
+      "p95_s": 4.01,
+      "ttft_p50_s": null,
+      "ttft_p95_s": null,
+      "mean_prompt_tokens": 130,
+      "mean_out_tokens": 333,
+      "http_requests": 30,
+      "cost_usd": 0.0,
+      "per_request_out_tok_per_s_p50": 83.0
+    }
+  ],
+  "self_consistency": [],
+  "hardware": {
+    "gpu_name": "none (no GPU telemetry)",
+    "gpu_count": null,
+    "vram_total_gb": null,
+    "source": "none"
+  },
+  "backend": "llama.cpp-cuda",
+  "display_label": null,
+  "app_self_consistency": null,
+  "client_limits": null,
+  "rate_limited_retries": 0,
+  "n_param_supported": true
+}

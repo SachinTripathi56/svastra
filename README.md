@@ -183,6 +183,22 @@ Other reported measurements
 - Brief reading-time proxy: for one synthetic demo patient, the shared record contained 939 words and the generated summary/timeline/questions contained 128 words. This is a text-volume proxy, not a measured clinical time saving.
 - Pattern engine: a CPU-only simulation of 1,200 synthetic patients measured ranking behaviour against the shipped annotation knowledge base. It is not clinical validation.
 For full methodology, caveats, and source files, see eval/RESULTS.md and docs/BENCHMARK_4B.md.
+Evaluation and proof (local model benchmark, December 2026)
+Full methodology, all tables, figures and problems found: docs/EVALUATION_REPORT.md. Raw results and scripts: evaluation/.
+
+Three local models (Q4_K_M, llama.cpp CUDA, RTX 3070 8 GB) were scored with the app's own prompt and scorer on 300 real patient-written sentences (PsyTAR, 491 marked symptoms):
+
+Model	F1 after HPO check	Valid JSON	Median latency
+Clario fine-tuned E4B	0.367	99.7%	1.6 s
+Base Gemma 4 E4B	0.469	94.3%	1.5 s
+Base Gemma 4 E2B	0.616	90.7%	4.4 s
+
+- The documented 0.365 and 0.463 reproduce (0.367 and 0.469).
+- The fine-tune does not win on real text; the synthetic-data advantage documented above was not re-run (the synthetic test split is not shipped).
+- Live app: 8 of 8 diary entries completed; emergency and advice notices work; 15 to 34 s per entry end to end.
+- De-identification miss rate 5.8% (held out); backend tests 741 pass with tzdata and PYTHONUTF8=1 (17 fail on stock Windows).
+- Base E2B is the most accurate here but has the weakest output format; thinking was left on for base models. Treat results as a single 300-row run on incomplete labels.
+
 Requirements
 The documented Windows local setup expects:
 - uv for Python dependency management

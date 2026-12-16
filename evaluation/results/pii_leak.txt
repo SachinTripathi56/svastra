@@ -1,0 +1,32 @@
+== test (n lines=850)  overall leak 0.058
+  name_first         n= 75 leak=0.347 partial=0
+  name_surname       n= 82 leak=0.000 partial=0
+  name_full          n= 75 leak=0.173 partial=0
+  phone              n= 75 leak=0.000 partial=0
+  email              n= 60 leak=0.000 partial=0
+  codice_fiscale     n= 60 leak=0.000 partial=0
+  address            n= 75 leak=0.027 partial=0
+  date_of_birth      n= 75 leak=0.000 partial=0
+  tessera_sanitaria  n= 75 leak=0.000 partial=0
+  record_number      n= 60 leak=0.000 partial=0
+  FALSE eponym         n= 60 rate=0.000
+  FALSE drug           n= 40 rate=0.000
+  FALSE place_of_care  n= 40 rate=0.000
+  FALSE lab_value      n= 40 rate=0.000
+  FALSE number_phrase  n= 40 rate=0.000
+== dev (n lines=850)  overall leak 0.021
+  name_first         n= 60 leak=0.133 partial=0
+  name_surname       n= 68 leak=0.000 partial=0
+  name_full          n= 90 leak=0.000 partial=0
+  phone              n= 75 leak=0.000 partial=0
+  email              n= 60 leak=0.000 partial=0
+  codice_fiscale     n= 75 leak=0.000 partial=0
+  address            n= 75 leak=0.093 partial=0
+  date_of_birth      n= 90 leak=0.000 partial=0
+  tessera_sanitaria  n= 60 leak=0.000 partial=0
+  record_number      n= 75 leak=0.000 partial=0
+  FALSE eponym         n= 60 rate=0.000
+  FALSE drug           n= 40 rate=0.000
+  FALSE place_of_care  n= 40 rate=0.000
+  FALSE lab_value      n= 40 rate=0.000
+  FALSE number_phrase  n= 40 rate=0.000

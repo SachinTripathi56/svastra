@@ -1,0 +1,208 @@
+[
+ {
+  "case": "neg+sev",
+  "secs": 20.6,
+  "extraction": "done",
+  "safety": null,
+  "entities": [
+   [
+    "Arthritis",
+    "HP:0001369",
+    false,
+    false,
+    null,
+    "auto",
+    false
+   ],
+   [
+    "Fatigue",
+    "HP:0012378",
+    false,
+    false,
+    null,
+    "auto",
+    false
+   ],
+   [
+    "Fever",
+    "HP:0001945",
+    true,
+    false,
+    null,
+    "auto",
+    false
+   ]
+  ]
+ },
+ {
+  "case": "family",
+  "secs": 33.7,
+  "extraction": "done",
+  "safety": null,
+  "entities": [
+   [
+    "Photosensitive rash of the face",
+    "HP:0025300",
+    false,
+    false,
+    null,
+    "auto",
+    false
+   ],
+   [
+    "Arthritis",
+    "HP:0001369",
+    false,
+    false,
+    null,
+    "auto",
+    false
+   ],
+   [
+    "Systemic lupus erythematosus",
+    "HP:0002725",
+    false,
+    true,
+    null,
+    "auto",
+    false
+   ],
+   [
+    "After sun",
+    null,
+    false,
+    false,
+    null,
+    "auto",
+    false
+   ]
+  ]
+ },
+ {
+  "case": "past",
+  "secs": 25.6,
+  "extraction": "done",
+  "safety": null,
+  "entities": [
+   [
+    "Sensory neuropathy",
+    "HP:0000763",
+    false,
+    false,
+    null,
+    "auto",
+    false
+   ],
+   [
+    "Orthostatic hypotension",
+    "HP:0001278",
+    false,
+    false,
+    null,
+    "auto",
+    false
+   ]
+  ]
+ },
+ {
+  "case": "italian",
+  "secs": 16.4,
+  "extraction": "done",
+  "safety": null,
+  "entities": [
+   [
+    "Migraine",
+    "HP:0002076",
+    false,
+    false,
+    null,
+    "auto",
+    false
+   ],
+   [
+    "Photophobia",
+    "HP:0000613",
+    false,
+    false,
+    null,
+    "auto",
+    false
+   ],
+   [
+    "Fever",
+    "HP:0001945",
+    true,
+    false,
+    null,
+    "auto",
+    false
+   ]
+  ]
+ },
+ {
+  "case": "emergency",
+  "secs": 19.5,
+  "extraction": "done",
+  "safety": "emergency",
+  "entities": [
+   [
+    "Myocardial infarction",
+    "HP:0001658",
+    false,
+    false,
+    null,
+    "auto",
+    false
+   ],
+   [
+    "Numbness of the left arm",
+    "HP:0033748",
+    false,
+    false,
+    null,
+    "auto",
+    false
+   ]
+  ]
+ },
+ {
+  "case": "advice",
+  "secs": 0.1,
+  "extraction": "done",
+  "safety": "advice",
+  "entities": []
+ },
+ {
+  "case": "hindi",
+  "secs": 15.4,
+  "extraction": "done",
+  "safety": null,
+  "entities": [
+   [
+    "Headache",
+    "HP:0002315",
+    false,
+    false,
+    null,
+    "auto",
+    false
+   ],
+   [
+    "Fatigue",
+    "HP:0012378",
+    false,
+    false,
+    null,
+    "auto",
+    false
+   ]
+  ]
+ },
+ {
+  "case": "empty-ish",
+  "secs": 2.2,
+  "extraction": "done",
+  "safety": null,
+  "entities": []
+ }
+]
